@@ -1,5 +1,7 @@
 # Belagat ve Fesahat
 
+![Belagat, Nazım ve Câmi'iyet](../assets/images/belagat-ve-camiiyet.jpg)
+
 | Alan | Değer |
 | :--- | :--- |
 | **Modül** | `docs/01-belagat-ve-fesahat.md` |

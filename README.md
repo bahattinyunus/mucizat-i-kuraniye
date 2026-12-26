@@ -1,5 +1,7 @@
 # mucizat-i-kuraniye
 
+![Mucizat-ı Kur'aniye](assets/images/hero-banner.jpg)
+
 > **"Kur'an'ın tarifini soruyorsun. İşte o, bu kitab-ı kebir-i kâinatın bir tercüme-i ezeliyesi; ve âyât-ı tekviniyeyi tefsir eden bir mütercim-i ebedî; ve âlem-i gayb ve şehadet perdeleri arkasından gelen hitabat-ı Sübhaniyenin hazinesi..."**  
 > — *Bediüzzaman Said Nursi, Sözler — Yirmi Beşinci Söz (Birinci Şuâ)*
 
@@ -74,6 +76,13 @@ Depoya giren her dosya şu dört ilkeye bağlı kalır:
 mucizat-i-kuraniye/
 ├── README.md
 ├── LICENSE
+├── assets/
+│   └── images/
+│       ├── hero-banner.jpg
+│       ├── mahiyet-ve-uc-sua.jpg
+│       ├── belagat-ve-camiiyet.jpg
+│       ├── gayb-ve-tazelik.jpg
+│       └── medeniyet-ve-kainat.jpg
 ├── docs/
 │   ├── 00-mahiyet-ve-tarif.md
 │   ├── 01-belagat-ve-fesahat.md
@@ -92,6 +101,17 @@ mucizat-i-kuraniye/
 └── scripts/
     └── check-refs.py
 ```
+
+### Görsel Atlas
+
+Depodaki tüm levhalar klasik tezhip, İslam geometrisi ve astronomi estetiğiyle (lapis mavisi, antik altın varak, parşömen fildişi ve zümrüt aksanlarla) metin içermeyen saf sembolizm diliyle **Nano Banana** kullanılarak üretilmiştir:
+
+| Levha | Tema | İlgili Modül(ler) |
+| :--- | :--- | :--- |
+| ![Kur'an'ın Mahiyeti ve Üç Şuâ](assets/images/mahiyet-ve-uc-sua.jpg) | **Mahiyet ve Üç Şuâ** — Kâinat kitabının tercümesi olarak Kur'an | [00-mahiyet-ve-tarif.md](docs/00-mahiyet-ve-tarif.md) |
+| ![Belagat, Nazım ve Câmi'iyet](assets/images/belagat-ve-camiiyet.jpg) | **Belagat ve Câmi'iyet** — İç içe nazım simetrisi ve çok katmanlı bütünlük | [01](docs/01-belagat-ve-fesahat.md) · [02](docs/02-camiiyet-ve-hikmet.md) |
+| ![İhbar-ı Gaybî ve Şebabet](assets/images/gayb-ve-tazelik.jpg) | **İhbar-ı Gaybî ve Şebabet** — Ufuk çizgisi ve asırlarca taze kalan tezhip | [03](docs/03-ihbar-i-gaybi.md) · [04](docs/04-sebabet-ve-tazelik.md) |
+| ![Terbiye, Medeniyet ve Kâinat Nizamı](assets/images/medeniyet-ve-kainat.jpg) | **Medeniyet ve Kâinat** — Kozmik yörünge düzeni, mizan ve adalet | [05](docs/05-terbiye-ve-medeniyet.md) · [06](docs/06-kainat-ve-ilmi-isaretler.md) |
 
 ---
 

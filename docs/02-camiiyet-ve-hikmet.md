@@ -1,5 +1,7 @@
 # Câmi'iyet ve Hikmet
 
+![Belagat, Nazım ve Câmi'iyet](../assets/images/belagat-ve-camiiyet.jpg)
+
 | Alan | Değer |
 | :--- | :--- |
 | **Modül** | `docs/02-camiiyet-ve-hikmet.md` |

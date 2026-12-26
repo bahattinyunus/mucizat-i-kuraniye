@@ -1,5 +1,7 @@
 # İhbar-ı Gaybî (Gaybî Haberler)
 
+![İhbar-ı Gaybî ve Şebabet](../assets/images/gayb-ve-tazelik.jpg)
+
 | Alan | Değer |
 | :--- | :--- |
 | **Modül** | `docs/03-ihbar-i-gaybi.md` |

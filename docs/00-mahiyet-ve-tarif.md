@@ -1,5 +1,7 @@
 # Kur'an'ın Mahiyeti ve Tarifi
 
+![Kur'an'ın Mahiyeti ve Üç Şuâ](../assets/images/mahiyet-ve-uc-sua.jpg)
+
 | Alan | Değer |
 | :--- | :--- |
 | **Modül** | `docs/00-mahiyet-ve-tarif.md` |

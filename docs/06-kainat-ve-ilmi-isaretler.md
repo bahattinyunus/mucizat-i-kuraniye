@@ -1,5 +1,7 @@
 # Kâinat ve İlmî İşaretler
 
+![Terbiye, Medeniyet ve Kâinat Nizamı](../assets/images/medeniyet-ve-kainat.jpg)
+
 | Alan | Değer |
 | :--- | :--- |
 | **Modül** | `docs/06-kainat-ve-ilmi-isaretler.md` |

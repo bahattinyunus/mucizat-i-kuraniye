@@ -1,5 +1,7 @@
 # Şebabet ve Tazelik
 
+![İhbar-ı Gaybî ve Şebabet](../assets/images/gayb-ve-tazelik.jpg)
+
 | Alan | Değer |
 | :--- | :--- |
 | **Modül** | `docs/04-sebabet-ve-tazelik.md` |
