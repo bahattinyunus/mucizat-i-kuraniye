@@ -715,3 +715,10 @@ https://github.com/bahattinyunus/mucizat-i-kuraniye (MIT Lisansı)
 ```
 
 Metinlerin ve kaynakçaların açık atıf şartıyla paylaşılması, çoğaltılması ve geliştirilmesi esastır ([LICENSE](LICENSE) dosyasında belirtilen MIT Lisansı koşullarına tabidir).
+
+---
+
+<p align="center">
+  <em>“İnsan bu dünyaya ilim ve dua vasıtasıyla tekemmül etmek için gelmiştir.”</em><br>
+  <sub>— Bediüzzaman Said Nursî</sub>
+</p>
