@@ -80,5 +80,5 @@
 
 ## 7. İlgili Modüller ve Kaynakça
 
-- **Önceki Modül:** [docs/05-terbiye-ve-medeniyet.md](05-terbiye-ve-medeniyet.md)
-- **İndeks Bağlantıları:** [Risale-i Nur İndeksi](../kaynakca/risale-i-nur-indeksi.md) · [Ayet ve Sure Haritası](../kaynakca/ayet-ve-sure-haritasi.md) · [Klasik Belagat Notları](../kaynakca/klasik-belagat-notlari.md)
+- **Önceki Modül:** [docs/05-terbiye-ve-medeniyet.md](05-terbiye-ve-medeniyet.md) · **Sonraki Modül:** [docs/07-sure-butunlugu-ve-semantik.md](07-sure-butunlugu-ve-semantik.md)
+- **İndeks Bağlantıları:** [Kırk Vecih Haritası](../kaynakca/kirk-vecih-haritasi.md) · [Risale-i Nur İndeksi](../kaynakca/risale-i-nur-indeksi.md) · [Ayet ve Sure Haritası](../kaynakca/ayet-ve-sure-haritasi.md) · [Klasik Belagat Notları](../kaynakca/klasik-belagat-notlari.md)

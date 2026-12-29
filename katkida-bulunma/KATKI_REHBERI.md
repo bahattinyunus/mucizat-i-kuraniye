@@ -58,10 +58,11 @@ Pull Request açmadan önce katkınızın şu dört ilkeye uygun olduğundan emi
 Depo kök dizininde aşağıdaki komutu çalıştırarak tüm dosya varlığını, yerel bağlantıları, zorunlu şablon başlıklarını ve ayet indeks tutarlılığını kontrol edin:
 
 ```bash
-python scripts/check-refs.py
+python scripts/check-refs.py --stats
+python -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
-Betik `0` çıkış koduyla tamamlanmadan PR açılmamalıdır.
+Betikler `0` çıkış koduyla tamamlanmadan PR açılmamalıdır. Aynı kontroller her Push ve Pull Request üzerinde GitHub Actions ([validate.yml](../.github/workflows/validate.yml)) tarafından da otomatik çalıştırılır.
 
 ---
 

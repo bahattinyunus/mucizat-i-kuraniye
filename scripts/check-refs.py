@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -19,9 +21,11 @@ REQUIRED_FILES = [
     "docs/04-sebabet-ve-tazelik.md",
     "docs/05-terbiye-ve-medeniyet.md",
     "docs/06-kainat-ve-ilmi-isaretler.md",
+    "docs/07-sure-butunlugu-ve-semantik.md",
     "kaynakca/risale-i-nur-indeksi.md",
     "kaynakca/ayet-ve-sure-haritasi.md",
     "kaynakca/klasik-belagat-notlari.md",
+    "kaynakca/kirk-vecih-haritasi.md",
     "katkida-bulunma/KATKI_REHBERI.md",
     "katkida-bulunma/DELIL_SABLONU.md",
 ]
@@ -47,6 +51,27 @@ def strip_code_blocks(text: str) -> str:
 
 def strip_all_code(text: str) -> str:
     return INLINE_CODE_PATTERN.sub("", strip_code_blocks(text))
+
+
+def sort_ayet_key(ayet: str) -> list[int]:
+    return [int(x) for x in re.split(r"[:-]", ayet)]
+
+
+def is_valid_ayet_ref(ref: str) -> bool:
+    """Check surah (1-114) and ayah range validity."""
+    parts = ref.split(":", 1)
+    if len(parts) != 2:
+        return False
+    sure = int(parts[0])
+    if not (1 <= sure <= 114):
+        return False
+    ayah_part = parts[1]
+    if "-" in ayah_part:
+        start_s, end_s = ayah_part.split("-", 1)
+        start, end = int(start_s), int(end_s)
+        return 1 <= start <= end <= 286
+    ayah = int(ayah_part)
+    return 1 <= ayah <= 286
 
 
 def validate_required_files(errors: list[str]) -> None:
@@ -76,9 +101,10 @@ def validate_markdown_files(md_files: list[Path], errors: list[str]) -> None:
                 errors.append(f"[KIRIK BAGLANTI] {rel} -> {target}")
 
 
-def validate_doc_modules(errors: list[str]) -> set[str]:
+def validate_doc_modules(errors: list[str]) -> tuple[set[str], dict[str, list[str]]]:
     docs_dir = ROOT / "docs"
     all_cited_ayets: set[str] = set()
+    module_ayets: dict[str, list[str]] = {}
     for doc in sorted(docs_dir.glob("*.md")):
         rel = doc.relative_to(ROOT).as_posix()
         text = doc.read_text(encoding="utf-8")
@@ -91,29 +117,52 @@ def validate_doc_modules(errors: list[str]) -> set[str]:
         if not RISALE_PATTERN.search(content_no_fences):
             errors.append(f"[EKSIK RISALE ATFI] {rel} icinde Risale-i Nur referansi yok")
 
-        ayets = set(AYET_PATTERN.findall(content_no_fences))
+        ayets = sorted(set(AYET_PATTERN.findall(content_no_fences)), key=sort_ayet_key)
         if not ayets:
             errors.append(f"[EKSIK AYET ATFI] {rel} icinde Sure:Ayet referansi yok")
+        for ayet in ayets:
+            if not is_valid_ayet_ref(ayet):
+                errors.append(f"[GECERSIZ AYET ARALIGI] {rel} -> {ayet}")
+        module_ayets[rel] = ayets
         all_cited_ayets.update(ayets)
 
-    return all_cited_ayets
+    return all_cited_ayets, module_ayets
 
 
-def validate_ayet_index(cited_ayets: set[str], errors: list[str]) -> None:
+def validate_ayet_index(cited_ayets: set[str], errors: list[str]) -> list[str]:
     index_path = ROOT / "kaynakca" / "ayet-ve-sure-haritasi.md"
     if not index_path.is_file():
-        return
+        return []
     index_text = index_path.read_text(encoding="utf-8")
-    indexed_ayets = set(AYET_PATTERN.findall(strip_code_blocks(index_text)))
-    missing = sorted(cited_ayets - indexed_ayets, key=lambda s: [int(x) for x in re.split(r"[:-]", s)])
+    clean_text = strip_code_blocks(index_text)
+
+    table_ayets: list[str] = []
+    seen: set[str] = set()
+    for line in clean_text.splitlines():
+        if line.strip().startswith("| `"):
+            m = AYET_PATTERN.search(line)
+            if m:
+                ref = m.group(1)
+                if not is_valid_ayet_ref(ref):
+                    errors.append(f"[GECERSIZ INDEKS AYETI] kaynakca/ayet-ve-sure-haritasi.md -> {ref}")
+                if ref in seen:
+                    errors.append(f"[MUKERRER INDEKS SATIRI] {ref} kaynakca/ayet-ve-sure-haritasi.md icinde birden fazla kez geciyor")
+                seen.add(ref)
+                table_ayets.append(ref)
+
+    indexed_ayets = set(AYET_PATTERN.findall(clean_text))
+    missing = sorted(cited_ayets - indexed_ayets, key=sort_ayet_key)
     for ayet in missing:
         errors.append(f"[INDEKSLENMEMIS AYET] {ayet} kaynakca/ayet-ve-sure-haritasi.md icinde yok")
 
+    orphan = sorted(seen - cited_ayets, key=sort_ayet_key)
+    for ayet in orphan:
+        errors.append(f"[ATIFSIZ INDEKS AYETI] {ayet} kaynakca/ayet-ve-sure-haritasi.md icinde var ama docs/ altinda gecmiyor")
 
-def main() -> int:
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    return table_ayets
 
+
+def run_validation() -> dict:
     errors: list[str] = []
     validate_required_files(errors)
 
@@ -121,15 +170,52 @@ def main() -> int:
         p for p in ROOT.rglob("*.md") if ".git" not in p.parts
     )
     validate_markdown_files(md_files, errors)
-    cited_ayets = validate_doc_modules(errors)
-    validate_ayet_index(cited_ayets, errors)
+    cited_ayets, module_ayets = validate_doc_modules(errors)
+    indexed_rows = validate_ayet_index(cited_ayets, errors)
 
-    print(f"Taranan Markdown dosyasi: {len(md_files)}")
-    print(f"Dogrulanan benzersiz Sure:Ayet atfi: {len(cited_ayets)}")
+    total_module_citations = sum(len(v) for v in module_ayets.values())
+    return {
+        "ok": len(errors) == 0,
+        "markdown_files": len(md_files),
+        "doc_modules": len(module_ayets),
+        "unique_ayets": len(cited_ayets),
+        "total_module_citations": total_module_citations,
+        "indexed_ayet_rows": len(indexed_rows),
+        "module_counts": {k: len(v) for k, v in module_ayets.items()},
+        "errors": errors,
+    }
 
-    if errors:
-        print(f"\nBASARISIZ ({len(errors)} sorun):")
-        for err in errors:
+
+def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    parser = argparse.ArgumentParser(
+        description="mucizat-i-kuraniye depo tutarlilik ve referans dogrulayicisi."
+    )
+    parser.add_argument("--json", action="store_true", help="Sonucu JSON formatinda yazdir.")
+    parser.add_argument("--stats", action="store_true", help="Modul bazli atif istatistiklerini goster.")
+    args = parser.parse_args(argv)
+
+    result = run_validation()
+
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["ok"] else 1
+
+    print(f"Taranan Markdown dosyasi: {result['markdown_files']}")
+    print(f"Delil modulu sayisi: {result['doc_modules']}")
+    print(f"Dogrulanan benzersiz Sure:Ayet atfi: {result['unique_ayets']}")
+    print(f"Moduller genelinde toplam atif: {result['total_module_citations']}")
+
+    if args.stats:
+        print("\nModul Bazli Sure:Ayet Dagilimi:")
+        for mod, count in result["module_counts"].items():
+            print(f"  - {mod}: {count}")
+
+    if result["errors"]:
+        print(f"\nBASARISIZ ({len(result['errors'])} sorun):")
+        for err in result["errors"]:
             print(f"  - {err}")
         return 1
 

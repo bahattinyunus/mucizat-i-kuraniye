@@ -15,6 +15,10 @@
 | **Zemahşerî** (ö. 538/1144) | *el-Keşşâf* | Cürcânî'nin nazım teorisinin tüm Kur'an ayetlerine sistematik tefsir uygulaması | [01](../docs/01-belagat-ve-fesahat.md) · [02](../docs/02-camiiyet-ve-hikmet.md) |
 | **Sekkâkî** (ö. 626/1229) | *Miftâhu'l-Ulûm* | Belagatın *Meânî, Beyân ve Bedî'* üçlü sistematiğinin standartlaştırılması | [01-belagat-ve-fesahat.md](../docs/01-belagat-ve-fesahat.md) |
 | **Hatîb el-Kazvînî** (ö. 739/1338) | *Telhîsü'l-Miftâh*, *el-Îzâh* | Klasik medrese geleneğinde belagat öğretiminin temel ders metni | [01-belagat-ve-fesahat.md](../docs/01-belagat-ve-fesahat.md) |
+| **Burhâneddin el-Bikâî** (ö. 885/1480) | *Nazmü'd-Dürer fî Tenâsübi'l-Âyât ve's-Süver* | Ayetler ve sureler arası *münasebet* ve *tenâsüb* bütünlüğünün sistematik tefsiri | [07-sure-butunlugu-ve-semantik.md](../docs/07-sure-butunlugu-ve-semantik.md) |
+| **Mustafa Sâdık er-Râfiî** (ö. 1937) | *İ'câzü'l-Kur'ân ve'l-Belâgatü'n-Nebeviyye* | Kur'an'ın ses, ritim ve üslup mimarisinin hadis belagatından ayrılan özgünlüğü | [01-belagat-ve-fesahat.md](../docs/01-belagat-ve-fesahat.md) |
+| **Muhammed Abdullah Draz** (ö. 1958) | *en-Nebeü'l-Azîm* | **Sure bütünlüğü (*vahdetü's-sûre*):** Uzun ve kısa surelerin organik mimari simetrisi | [07-sure-butunlugu-ve-semantik.md](../docs/07-sure-butunlugu-ve-semantik.md) |
+| **Toshihiko Izutsu** (1914–1993) | *God and Man in the Quran* (1964) | **Yapısal semantik:** Kelimelerin *temel* ve *bağıntısal* anlam ağı (*Weltanschauung*) | [07-sure-butunlugu-ve-semantik.md](../docs/07-sure-butunlugu-ve-semantik.md) |
 
 ---
 
@@ -48,4 +52,7 @@
 | **Şebabet** | Asırlar geçse de yıpranmayan gençlik, canlılık ve her çağda yeni karşılık üretme niteliği. |
 | **Tahaddi** | Kur'an'ın muhaliflere "benzerini getirin" şeklindeki aşamalı meydan okuması. |
 | **Tedricilik** | İnsan fıtratını ve toplumsal hazırlığı gözeterek hükümleri aşama aşama yerleştirme metodu. |
+| **Tenâsüb / Münasebet** | Ayetler ve sureler arasındaki organik konu, bağlam ve maksat uyumu. |
 | **Tenezzülât-ı İlâhiye** | İlâhî kelamın insanın idrak kapasitesine rahmet ve hikmetle hitap edecek seviyede inmesi. |
+| **Vahdetü's-Sûre** | Bir surenin farklı bölümlerinin tek bir ana eksen (*amûdü's-sûre*) etrafında mimari bütün oluşturması. |
+| **Semantik Alan** | Kelimelerin tekil sözlük anlamları ötesinde birbirleriyle kurdukları kavramsal ilişki ağı (*basic vs. relational meaning*). |

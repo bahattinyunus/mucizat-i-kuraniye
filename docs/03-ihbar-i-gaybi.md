@@ -50,6 +50,17 @@
      - **Ebû Leheb Meydan Okuması (`111:1-5`):** Tebbet suresinin indirilmesinden ölümüne kadar geçen yıllarda Ebû Leheb'in zahiren bile "müslüman oldum" diyerek sureyi boşa çıkarma imkânına sahip olduğu hâlde bunu yapmaması.
   3. **Hakâik-i İlâhiye ve Ahiret Haberleri:** Beşerî akıl tarafından tek başına keşfedilemeyen, ancak akla ve fıtrata aykırı düşmeyen İlâhî sıfatlar ve uhrevî hakikatler.
 
+### Tarihî Kaynak Çapraz Doğrulaması ve Kronoloji Özeti
+
+Bağımsız tarih kaynakları ve klasik kronoloji kayıtları, özellikle istikbale dair açık ihbarların nüzul–gerçekleşme aralığını sınanabilir kılar:
+
+| Vaka / Ayet | Nüzul Dönemi (Yaklaşık) | Gerçekleşme Tarihi | Bağımsız / Klasik Tarih Kaynakları | Metodolojik Önem |
+| :--- | :--- | :--- | :--- | :--- |
+| **Rûm Zaferi (`30:2-4`)** | M. 614–616 (Kudüs'ün Sâsânîlerce fethi sonrası, Mekkî dönem) | M. 622–627 (Herakleios'un karşı seferleri ve Ninova zaferi) | *Theophanes Kronografyası*, *Sebeos Ermeni Tarihi*, *Taberî Tarihi*, TDV İslâm Ansiklopedisi (*"Herakleios"*, *"Rûm Suresi"*) | 3–9 yıllık (*bid'a sinîn*) dar zaman aralığı; Bizans'ın en çöküş anında ilan edilmesi |
+| **Ebû Leheb (`111:1-5`)** | M. 613–615 (Erken Mekkî dönem) | M. 624 (Bedir Savaşı'ndan hemen sonra ölümü) | *İbn İshâk / İbn Hişâm (es-Sîre)*, *Taberî* | Yaklaşık 10 yıl boyunca tek bir zahirî iman beyanıyla yanlışlanabilir olmasına rağmen gerçekleşmemesi |
+| **Mescid-i Harâm Emniyeti (`48:27`)** | M. 628 (Hudeybiye Antlaşması dönüşü) | M. 629 (*Umretü'l-Kazâ*) ve M. 630 (*Mekke'nin Fethi*) | *İbn Hişâm*, *Vâkıdî (el-Meğâzî)*, *Buhârî* | Müslümanların Hudeybiye'den geri döndüğü kırılgan bir ortamda kesin emniyet vaadi |
+| **Kur'an'ın Hıfzı (`15:9`)** | M. 615–620 (Orta Mekkî dönem) | 7. yüzyıldan günümüze kesintisiz tevatür ve erken dönem mushaflar | *Birmingham* ve *San'a* erken dönem parşömenleri, *Topkapı / Taşkent* nüshaları, kesintisiz hafızlık geleneği | Hem sözlü (hıfz/tevatür) hem yazılı mushaf aktarımında istikrarlı koruma |
+
 ---
 
 ## 4. Mizan ve Muvazene

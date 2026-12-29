@@ -11,12 +11,12 @@ Bu ana kılavuz; depodaki yedi delil modülünün mimari omurgasını, klasik ve
 
 | Kapsam | Değer |
 | :--- | :--- |
-| **Ana Delil Modülleri** | `7` katmanlı modül ([docs/00](docs/00-mahiyet-ve-tarif.md) – [docs/06](docs/06-kainat-ve-ilmi-isaretler.md)) |
-| **İndekslenmiş Kur'an Atfı** | `50` benzersiz `Sure:Ayet` referansı (modüller genelinde `54` atıf, `4` ortak ayet; [ayet-ve-sure-haritasi.md](kaynakca/ayet-ve-sure-haritasi.md)) |
-| **Risale-i Nur İndeksi** | `19` külliyat bölümü / alt başlık ([risale-i-nur-indeksi.md](kaynakca/risale-i-nur-indeksi.md)) |
-| **Literatür Köprüsü** | Klasik Arap belagatı ve usul (*Rummânî, Hattâbî, Bâkıllânî, Cürcânî, Gazzâlî, Zemahşerî, Kâdî Iyâz, Râzî, Sekkâkî, Kazvînî, Şâtıbî, Zerkeşî, Suyûtî*) ve çağdaş araştırmalar (*Bediüzzaman, Râfiî, Draz, Izutsu*) |
+| **Ana Delil Modülleri** | `8` katmanlı modül ([docs/00](docs/00-mahiyet-ve-tarif.md) – [docs/07](docs/07-sure-butunlugu-ve-semantik.md)) |
+| **İndekslenmiş Kur'an Atfı** | `58` benzersiz `Sure:Ayet` referansı (modüller genelinde `69` atıf; [ayet-ve-sure-haritasi.md](kaynakca/ayet-ve-sure-haritasi.md)) |
+| **Kırk Vecih ve Risale İndeksi** | `40` vecih tam haritası ([kirk-vecih-haritasi.md](kaynakca/kirk-vecih-haritasi.md)) · `19` külliyat bölümü ([risale-i-nur-indeksi.md](kaynakca/risale-i-nur-indeksi.md)) |
+| **Literatür Köprüsü** | Klasik Arap belagatı ve usul (*Rummânî, Hattâbî, Bâkıllânî, Cürcânî, Gazzâlî, Zemahşerî, Kâdî Iyâz, Râzî, Sekkâkî, Kazvînî, Şâtıbî, Zerkeşî, Bikâî, Suyûtî*) ve çağdaş araştırmalar (*Bediüzzaman, Râfiî, Draz, Izutsu*) |
 | **Görsel Atlas** | `5` sembolik levha (`assets/images/` altında, *Nano Banana* ile üretildi) |
-| **Otomatik Doğrulama** | `python scripts/check-refs.py` ([check-refs.py](scripts/check-refs.py)) |
+| **Otomasyon ve Arama CLI** | `python scripts/check-refs.py --stats` · `python scripts/search-index.py` · GitHub Actions CI |
 | **Lisans** | MIT ([LICENSE](LICENSE)) |
 
 ---
@@ -60,7 +60,7 @@ Depoyu ilk kez inceleyen okuyucular ve araştırmacılar, ilgi alanlarına göre
 | Okuyucu Profili | Önerilen Sıra | Odaklanılacak Kaynak Dosyalar |
 | :--- | :--- | :--- |
 | **Genel Giriş ve Bütüncül Bakış** | `00` → `02` → `04` → `05` | [Mahiyet](docs/00-mahiyet-ve-tarif.md) · [Câmi'iyet](docs/02-camiiyet-ve-hikmet.md) · [Şebabet](docs/04-sebabet-ve-tazelik.md) · [Terbiye](docs/05-terbiye-ve-medeniyet.md) |
-| **Belagat, Nazım ve Dilbilim** | `00` → `01` → *Klasik Notlar* → `02` | [Belagat](docs/01-belagat-ve-fesahat.md) · [Klasik Belagat Notları](kaynakca/klasik-belagat-notlari.md) · [Ayet Haritası](kaynakca/ayet-ve-sure-haritasi.md) |
+| **Belagat, Nazım ve Semantik** | `00` → `01` → `07` → *Klasik Notlar* | [Belagat](docs/01-belagat-ve-fesahat.md) · [Sure Bütünlüğü ve Semantik](docs/07-sure-butunlugu-ve-semantik.md) · [Klasik Belagat Notları](kaynakca/klasik-belagat-notlari.md) |
 | **Tarih, Gayb ve Sosyoloji** | `03` → `05` → `04` → *Risale İndeksi* | [İhbar-ı Gaybî](docs/03-ihbar-i-gaybi.md) · [Terbiye ve Medeniyet](docs/05-terbiye-ve-medeniyet.md) · [Risale-i Nur İndeksi](kaynakca/risale-i-nur-indeksi.md) |
 | **Bilim, Felsefe ve Kâinat Okuması** | `00` → `06` → `02` → `04` | [Mahiyet](docs/00-mahiyet-ve-tarif.md) · [Kâinat ve İlmî İşaretler](docs/06-kainat-ve-ilmi-isaretler.md) · [Câmi'iyet](docs/02-camiiyet-ve-hikmet.md) |
 
@@ -558,46 +558,57 @@ Tam liste ve klasik kaynak bağlamı için [kaynakca/klasik-belagat-notlari.md](
 mucizat-i-kuraniye/
 ├── README.md                              # Bu ana başvuru ve mimari kılavuz
 ├── LICENSE                                # MIT Lisansı
+├── .github/
+│   ├── workflows/
+│   │   └── validate.yml                   # GitHub Actions otomatik doğrulama ve test hattı
+│   ├── ISSUE_TEMPLATE/
+│   │   └── yeni-delil-onerisi.md          # Yeni delil / vaka çalışması öneri şablonu
+│   └── PULL_REQUEST_TEMPLATE.md           # PR epistemolojik ve teknik kontrol listesi
 ├── assets/
 │   └── images/
 │       ├── hero-banner.jpg                # Ana kapak levhası
 │       ├── mahiyet-ve-uc-sua.jpg          # docs/00 görsel levhası
-│       ├── belagat-ve-camiiyet.jpg        # docs/01 ve docs/02 görsel levhası
+│       ├── belagat-ve-camiiyet.jpg        # docs/01, docs/02 ve docs/07 görsel levhası
 │       ├── gayb-ve-tazelik.jpg            # docs/03 ve docs/04 görsel levhası
 │       └── medeniyet-ve-kainat.jpg        # docs/05 ve docs/06 görsel levhası
 ├── docs/
 │   ├── 00-mahiyet-ve-tarif.md             # Mahiyet, yedi katmanlı tarif ve Üç Şuâ
 │   ├── 01-belagat-ve-fesahat.md           # Nazım, belagat, fesahat ve 5 aşamalı tahaddi
 │   ├── 02-camiiyet-ve-hikmet.md           # Câmi'iyet, tenezzülât-ı İlâhiye ve 12. Söz
-│   ├── 03-ihbar-i-gaybi.md                # Mazi, istikbal ve hakâik-i İlâhiye haberleri
+│   ├── 03-ihbar-i-gaybi.md                # Mazi, istikbal, kronoloji doğrulaması ve hakâik
 │   ├── 04-sebabet-ve-tazelik.md           # Metin sabitliği, ekmek temsili ve tazelik
 │   ├── 05-terbiye-ve-medeniyet.md         # Tedricilik, adalet, emanet, şûra ve eşitlik
-│   └── 06-kainat-ve-ilmi-isaretler.md     # İşarî tefsir, 20. Söz ve Hidayet vs. Fen sınırı
+│   ├── 06-kainat-ve-ilmi-isaretler.md     # İşarî tefsir, 20. Söz ve Hidayet vs. Fen sınırı
+│   └── 07-sure-butunlugu-ve-semantik.md   # Vahdetü's-sûre (Draz) ve semantik ağ (Izutsu)
 ├── kaynakca/
+│   ├── kirk-vecih-haritasi.md             # 25. Söz Kırk Vecih tam indeks ve modül haritası
 │   ├── risale-i-nur-indeksi.md            # 19 külliyat bölümü–modül eşleştirmesi
-│   ├── ayet-ve-sure-haritasi.md           # 50 benzersiz Sure:Ayet tam sure sırası indeksi
-│   └── klasik-belagat-notlari.md          # Klasik müellifler ve kavram sözlüğü
+│   ├── ayet-ve-sure-haritasi.md           # 58 benzersiz Sure:Ayet tam sure sırası indeksi
+│   └── klasik-belagat-notlari.md          # Klasik/çağdaş müellifler ve kavram sözlüğü
 ├── katkida-bulunma/
 │   ├── KATKI_REHBERI.md                   # Branch, commit, epistemoloji ve PR kuralları
 │   └── DELIL_SABLONU.md                   # Standart 7 bölümlü delil modülü şablonu
 └── scripts/
-    └── check-refs.py                      # Otomatik dosya, bağlantı, başlık ve ayet denetçisi
+    ├── check-refs.py                      # Otomatik dosya, bağlantı, aralık ve indeks denetçisi
+    ├── search-index.py                    # Sıfır bağımlılıklı CLI ayet/Risale/terim arama aracı
+    └── test_scripts.py                    # Doğrulayıcı ve arama CLI birim testleri
 ```
 
 ### B. Modül Bazlı `Sure:Ayet` Atıf Dağılımı
 
-`docs/` altındaki 7 modülde toplam **54 modül atfı** bulunur. Dört ayet ikişer farklı modülde ortak olarak işlendiği için (`15:9` → `03` & `04`; `16:89` → `00` & `02`; `39:23` → `02` & `04`; `41:53` → `00` & `06`) depodaki **benzersiz indekslenmiş `Sure:Ayet` sayısı 50**'dir:
+`docs/` altındaki 8 modülde toplam **69 modül atfı** ve **58 benzersiz indekslenmiş `Sure:Ayet`** referansı bulunur:
 
-| Modül | Dosya | Atıf Sayısı | Ortak / Köprü Ayet(ler) |
+| Modül | Dosya | Atıf Sayısı | Ana Odak / Köprü Ayetler |
 | :--- | :--- | :---: | :--- |
-| **00** | [00-mahiyet-ve-tarif.md](docs/00-mahiyet-ve-tarif.md) | `6` | `16:89` (`02` ile), `41:53` (`06` ile) |
-| **01** | [01-belagat-ve-fesahat.md](docs/01-belagat-ve-fesahat.md) | `8` | — |
-| **02** | [02-camiiyet-ve-hikmet.md](docs/02-camiiyet-ve-hikmet.md) | `6` | `16:89` (`00` ile), `39:23` (`04` ile) |
-| **03** | [03-ihbar-i-gaybi.md](docs/03-ihbar-i-gaybi.md) | `9` | `15:9` (`04` ile) |
-| **04** | [04-sebabet-ve-tazelik.md](docs/04-sebabet-ve-tazelik.md) | `5` | `15:9` (`03` ile), `39:23` (`02` ile) |
-| **05** | [05-terbiye-ve-medeniyet.md](docs/05-terbiye-ve-medeniyet.md) | `12` | — |
-| **06** | [06-kainat-ve-ilmi-isaretler.md](docs/06-kainat-ve-ilmi-isaretler.md) | `8` | `41:53` (`00` ile) |
-| **Toplam** | **7 Modül** | **54 atıf (`50` benzersiz)** | Tam dizin: [ayet-ve-sure-haritasi.md](kaynakca/ayet-ve-sure-haritasi.md) |
+| **00** | [00-mahiyet-ve-tarif.md](docs/00-mahiyet-ve-tarif.md) | `6` | `2:2` (`07`), `16:89` (`02`), `41:53` (`06`) |
+| **01** | [01-belagat-ve-fesahat.md](docs/01-belagat-ve-fesahat.md) | `8` | `2:3` (`07`), `4:82` (`07`) |
+| **02** | [02-camiiyet-ve-hikmet.md](docs/02-camiiyet-ve-hikmet.md) | `6` | `16:89` (`00`), `39:23` (`04`) |
+| **03** | [03-ihbar-i-gaybi.md](docs/03-ihbar-i-gaybi.md) | `9` | `15:9` (`04`) |
+| **04** | [04-sebabet-ve-tazelik.md](docs/04-sebabet-ve-tazelik.md) | `5` | `15:9` (`03`), `39:23` (`02`) |
+| **05** | [05-terbiye-ve-medeniyet.md](docs/05-terbiye-ve-medeniyet.md) | `12` | `4:58`, `4:135`, `5:8`, `49:13` (`07`) |
+| **06** | [06-kainat-ve-ilmi-isaretler.md](docs/06-kainat-ve-ilmi-isaretler.md) | `8` | `41:53` (`00`) |
+| **07** | [07-sure-butunlugu-ve-semantik.md](docs/07-sure-butunlugu-ve-semantik.md) | `15` | `2:143`, `12:1-3`, `12:111`, `103:1-3`, `108:1-3`, `112:1-4` |
+| **Toplam** | **8 Modül** | **69 atıf (`58` benzersiz)** | Tam dizin: [ayet-ve-sure-haritasi.md](kaynakca/ayet-ve-sure-haritasi.md) |
 
 ### C. Görsel Atlas
 
@@ -644,8 +655,9 @@ Depodaki tüm levhalar klasik tezhip, İslam geometrisi ve astronomi estetiğiyl
 - **Toshihiko Izutsu**, *God and Man in the Quran: Semantics of the Quranic Weltanschauung* (1964).
 - **TDV *İslâm Ansiklopedisi***: *"İ‘câzü’l-Kur’ân"*, *"Rûm Suresi"*, *"Herakleios"*, *"Delâilü’l-i‘câz"* ve *"Nazım"* maddeleri.
 
-### 4. Ayet ve Sure İndeksi
-- Depoda atıf yapılan 50 benzersiz `Sure:Ayet` referansının sure sırasına göre tam dizini: [kaynakca/ayet-ve-sure-haritasi.md](kaynakca/ayet-ve-sure-haritasi.md).
+### 4. Ayet, Sure ve Kırk Vecih İndeksleri
+- Depoda atıf yapılan 58 benzersiz `Sure:Ayet` referansının sure sırasına göre tam dizini: [kaynakca/ayet-ve-sure-haritasi.md](kaynakca/ayet-ve-sure-haritasi.md).
+- *25. Söz*'deki kırk vechin tematik ve modül eşleştirmeli tam haritası: [kaynakca/kirk-vecih-haritasi.md](kaynakca/kirk-vecih-haritasi.md).
 
 ### 5. Atıf Yazım Standartları
 
@@ -669,39 +681,40 @@ Ayrıntılı kurallar için [katkida-bulunma/KATKI_REHBERI.md](katkida-bulunma/K
 4. **İndeksleri Güncelleyin:** Yeni eklenen `Sure:Ayet` atıflarını [kaynakca/ayet-ve-sure-haritasi.md](kaynakca/ayet-ve-sure-haritasi.md) tablosuna, yeni Risale-i Nur bölümlerini [kaynakca/risale-i-nur-indeksi.md](kaynakca/risale-i-nur-indeksi.md) dosyasına işleyin.
 5. **PR Kontrolü:** Metin içi çelişki, eksik dipnot veya imla/transliterasyon tutarsızlıklarını giderdikten sonra doğrulama betiğini çalıştırın ve Pull Request açın.
 
-### Otomatik Doğrulama ve İndeks Kontrolü
+### Otomatik Doğrulama, CLI Arama ve Testler
 
-Depo kök dizininde aşağıdaki komutu çalıştırın:
+Depo kök dizininde doğrulama, birim testleri ve indeks arama araçlarını (yalnızca Python standart kütüphanesiyle) çalıştırabilirsiniz:
 
 ```bash
-python scripts/check-refs.py
+# Tüm dosya, bağlantı, sure:ayet aralığı, başlık ve indeks tutarlılığını doğrula
+python scripts/check-refs.py --stats
+
+# Birim testlerini çalıştır
+python -m unittest discover -s scripts -p "test_*.py" -v
+
+# İndekslerde hızlı arama yap (ayet, sure, Risale bölümü, terim veya Kırk Vecih)
+python scripts/search-index.py --ayet 30:2-4
+python scripts/search-index.py --terim vahdet
+python scripts/search-index.py --vecih sebabet
 ```
 
-[scripts/check-refs.py](scripts/check-refs.py) betiği her çalıştırmada şu **5 otomatik kontrolü** gerçekleştirir:
-1. Zorunlu 14 çekirdek dosyanın (`README.md`, `LICENSE`, 7 modül, 3 kaynakça indeksi, 2 katkı belgesi) varlığı.
+[scripts/check-refs.py](scripts/check-refs.py) betiği her çalıştırmada ve GitHub Actions CI ([validate.yml](.github/workflows/validate.yml)) üzerinde şu **7 otomatik kontrolü** gerçekleştirir:
+1. Zorunlu 16 çekirdek dosyanın (`README.md`, `LICENSE`, 8 modül, 4 kaynakça indeksi, 2 katkı belgesi) varlığı.
 2. Markdown dosyalarında dışta unutulmuş bir *markdown kod bloğu sarmalı* bulunmaması.
 3. Tüm yerel Markdown ve görsel bağlantılarının geçerli dosyalara işaret etmesi.
 4. `docs/` altındaki her modülde `Kur'an Referans`, `Risale-i Nur` ve `Derleyici Notu` başlıklarının, en az bir Risale-i Nur atfının ve en az bir `Sure:Ayet` referansının bulunması.
-5. `docs/` altında geçen tüm `Sure:Ayet` referanslarının eksiksiz olarak [kaynakca/ayet-ve-sure-haritasi.md](kaynakca/ayet-ve-sure-haritasi.md) dosyasında indekslenmiş olması.
+5. Tüm `Sure:Ayet` referanslarının geçerli sure (`1–114`) ve ayet aralığında olması.
+6. `docs/` altında geçen tüm `Sure:Ayet` referanslarının eksiksiz, mükerrer satırsız ve atıfsız kayıt bırakmadan [kaynakca/ayet-ve-sure-haritasi.md](kaynakca/ayet-ve-sure-haritasi.md) dosyasında indekslenmiş olması.
+7. `--json` ve `--stats` çıktılarıyla modül bazlı atıf dağılımının doğrulanması.
 
-Örnek başarılı çıktı:
+### Geliştirme Yol Haritası Durumu
 
-```text
-Taranan Markdown dosyasi: 13
-Dogrulanan benzersiz Sure:Ayet atfi: 50
-
-BASARILI: Tum dosyalar, baglantilar, basliklar ve ayet indeksleri dogrulandi.
-```
-
-### Açık Araştırma Alanları ve Geliştirme Yol Haritası
-
-Katkıda bulunmak isteyen araştırmacılar için önerilen somut çalışma başlıkları:
-
-- **Kırk Vecih Tam Haritası:** *25. Söz*'ün her bir vechinin alt başlık, örnek ayet ve ilgili modülle birebir eşleştirildiği bağımsız bir indeks dosyası hazırlamak.
-- **Sure Bütünlüğü (*Vahdetü's-Sûre*) Vaka Çalışmaları:** Draz'ın yöntemiyle seçilmiş kısa ve orta surelerin tematik simetri şemalarını `docs/01` veya yeni alt modüllerde belgelemek.
-- **Semantik Alan Karşılaştırmaları:** Izutsu'nun *basic vs. relational meaning* çerçevesiyle *takvâ, îman, küfür, adl, zulm* kavram çiftlerinin tablolaştırılması.
-- **Tarihî Kaynak Çapraz Doğrulaması:** `docs/03` modülündeki tarihî *ihbar-ı gaybî* vakaları için bağımsız tarih ve kronoloji kaynaklarının (ör. Bizans–Sâsânî kronikleri ve TDV maddeleri) eklenmesi.
-- **Transliterasyon ve İmla Standardizasyonu:** Depo genelinde özel adların ve belagat ıstılahlarının (*i'câz / i'caz*, *nazm / nazım*) tekil biçimde uyumlaştırılması.
+- [x] **Kırk Vecih Tam Haritası:** *25. Söz*'ün 40 vechinin alt başlık, örnek ayet ve modülle eşleştirildiği [kaynakca/kirk-vecih-haritasi.md](kaynakca/kirk-vecih-haritasi.md) dosyası eklendi.
+- [x] **Sure Bütünlüğü (*Vahdetü's-Sûre*) ve Semantik Ağ Modülü:** Draz (*Asr, Kevser, İhlâs, Yûsuf, Bakara*) ve Izutsu (*takvâ, iman, küfür, adl, zulm, sabır*) analizleri [docs/07-sure-butunlugu-ve-semantik.md](docs/07-sure-butunlugu-ve-semantik.md) modülünde belgelendi.
+- [x] **Tarihî Kaynak Çapraz Doğrulaması:** [docs/03-ihbar-i-gaybi.md](docs/03-ihbar-i-gaybi.md) modülüne Bizans–Sâsânî kronikleri ve bağımsız tarih kronolojisi tablosu eklendi.
+- [x] **Otomatik CI, Test ve CLI Arama Aracı:** [scripts/search-index.py](scripts/search-index.py), [scripts/test_scripts.py](scripts/test_scripts.py) ve [validate.yml](.github/workflows/validate.yml) eklendi.
+- [ ] **Çok Dilli Özetler (EN/AR):** Temel modüller için İngilizce ve Arapça terminoloji özet tabloları eklemek.
+- [ ] **Transliterasyon ve İmla Standardizasyonu:** Depo genelinde özel adların ve belagat ıstılahlarının (*i'câz / i'caz*, *nazm / nazım*) otomatik imla denetimiyle uyumlaştırılması.
 
 ---
 
